@@ -1,16 +1,14 @@
 "use client";
 
 import { dataLink } from "@/utils/dataLink";
-import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export default function ListNamaPage() {
   const [chat, setChat] = useState("");
   const [kirim, setKirim] = useState("");
-  const searchParams = useSearchParams();
 
   useEffect(() => {
-    setKirim(searchParams.get("kirim"));
+    setKirim(sessionStorage.getItem("kirim"));
     setChat(sessionStorage.getItem("chat") || "");
   }, []);
 

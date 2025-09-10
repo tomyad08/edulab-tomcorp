@@ -5,7 +5,8 @@ export default function Home() {
   const router = useRouter();
 
   const handleClick = (target) => {
-    router.push(`/box-chat?kirim=${target}`);
+    sessionStorage.setItem("kirim", target);
+    router.push(`/box-chat`);
   };
 
   return (
