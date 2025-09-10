@@ -1,13 +1,16 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function BoxChat() {
   const [data, setData] = useState("");
+  const [target, setTarget] = useState();
   const searchParams = useSearchParams();
-  const target = searchParams.get("kirim");
-  console.log(target);
   const router = useRouter();
+
+  useEffect(() => {
+    setTarget(searchParams.get("kirim"));
+  }, []);
 
   const handleClick = () => {
     if (!data.trim()) {

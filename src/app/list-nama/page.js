@@ -6,10 +6,11 @@ import { useEffect, useState } from "react";
 
 export default function ListNamaPage() {
   const [chat, setChat] = useState("");
+  const [kirim, setKirim] = useState("");
   const searchParams = useSearchParams();
-  const kirim = searchParams.get("kirim");
 
   useEffect(() => {
+    setKirim(searchParams.get("kirim"));
     setChat(sessionStorage.getItem("chat") || "");
   }, []);
 
